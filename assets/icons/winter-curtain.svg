@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 540" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="sheerLeft" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".62"/>
+      <stop offset="48%" stop-color="#d5ecfd" stop-opacity=".32"/>
+      <stop offset="100%" stop-color="#d5ecfd" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheerRight" x1="100%" y1="0%" x2="0%" y2="90%">
+      <stop offset="0%" stop-color="#daf5f8" stop-opacity=".55"/>
+      <stop offset="52%" stop-color="#cde7fc" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#cde7fc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="iceShard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#b7ddf8" stop-opacity=".32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sheer curtain-like light waves -->
+  <path d="M0 0C160 130 110 340 280 540L0 540Z" fill="url(#sheerLeft)"/>
+  <path d="M1440 0C1240 120 1290 360 1120 540L1440 540Z" fill="url(#sheerRight)"/>
+  <path d="M360 0C520 170 920 140 1160 0Z" fill="url(#sheerLeft)" opacity=".55"/>
+
+  <!-- Subtle ice crystal shards -->
+  <polygon points="82,94 98,132 76,162 62,126" fill="url(#iceShard)" stroke="#ffffff" stroke-opacity=".75"/>
+  <polygon points="1348,142 1368,186 1340,220 1324,178" fill="url(#iceShard)" stroke="#ffffff" stroke-opacity=".75"/>
+  <polygon points="1310,174 1326,204 1304,228 1294,198" fill="url(#iceShard)" stroke="#ffffff" stroke-opacity=".65"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="petal" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#d8ecfc"/>
+      <stop offset="100%" stop-color="#8ec1eb"/>
+    </radialGradient>
+    <radialGradient id="core" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#b7d9f7"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#6ea8db" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M32 6c5.5 0 9.5 6.5 9.5 13.5S37 29 32 29s-9.5-2.5-9.5-9.5S26.5 6 32 6Z" fill="url(#petal)"/>
+    <path d="M32 6c5.5 0 9.5 6.5 9.5 13.5S37 29 32 29s-9.5-2.5-9.5-9.5S26.5 6 32 6Z" fill="url(#petal)" transform="rotate(72 32 32)"/>
+    <path d="M32 6c5.5 0 9.5 6.5 9.5 13.5S37 29 32 29s-9.5-2.5-9.5-9.5S26.5 6 32 6Z" fill="url(#petal)" transform="rotate(144 32 32)"/>
+    <path d="M32 6c5.5 0 9.5 6.5 9.5 13.5S37 29 32 29s-9.5-2.5-9.5-9.5S26.5 6 32 6Z" fill="url(#petal)" transform="rotate(216 32 32)"/>
+    <path d="M32 6c5.5 0 9.5 6.5 9.5 13.5S37 29 32 29s-9.5-2.5-9.5-9.5S26.5 6 32 6Z" fill="url(#petal)" transform="rotate(288 32 32)"/>
+  </g>
+  <g stroke="#8fc0ea" stroke-width="1" stroke-linecap="round" opacity=".8">
+    <line x1="32" y1="22" x2="32" y2="14"/>
+    <line x1="32" y1="22" x2="32" y2="14" transform="rotate(72 32 32)"/>
+    <line x1="32" y1="22" x2="32" y2="14" transform="rotate(144 32 32)"/>
+    <line x1="32" y1="22" x2="32" y2="14" transform="rotate(216 32 32)"/>
+    <line x1="32" y1="22" x2="32" y2="14" transform="rotate(288 32 32)"/>
+  </g>
+  <circle cx="32" cy="32" r="5.5" fill="url(#core)" stroke="#6ea8db" stroke-width="1.2"/>
+  <circle cx="30.5" cy="30.5" r="1.5" fill="#ffffff"/>
+</svg>

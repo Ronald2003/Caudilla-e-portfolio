@@ -1,0 +1,36 @@
+:root {
+  --paper: #f6fbff;
+  --ink: #466380;
+  --muted: #5d7b97;
+  --purple: #64a6df;
+  --purple-dark: #45688a;
+  --green: #5392a8;
+  --line: rgba(169, 211, 244, 0.56);
+  --sage: #ddf0fd;
+  --lavender: #eef4fc;
+  --peach: #fceff6;
+  --yellow: #f1edfc;
+  --aqua: #daf5f8;
+  --blush: #fceef5;
+  --lilac: #f1ecfb;
+  --white: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.94);
+  --glass-ring: rgba(143, 198, 240, 0.44);
+  --ice-tape: rgba(206, 232, 252, 0.78);
+  --ice-shadow-sm: rgba(98, 154, 206, 0.12);
+  --ice-shadow-md: rgba(98, 154, 206, 0.2);
+  --body-font: Nunito, sans-serif;
+  --accent-font: Caveat, cursive;
+  --page-background:
+    url('./assets/icons/winter-frost-pattern.svg'),
+    radial-gradient(circle at 12% 18%, rgba(218, 245, 248, 0.65), transparent 44%),
+    radial-gradient(circle at 88% 28%, rgba(252, 238, 245, 0.45), transparent 42%),
+    linear-gradient(180deg, #ffffff 0%, #f1f8ff 36%, #e3f2fe 72%, #e9f8fa 100%);
+  --hero-background:
+    url('./assets/icons/winter-bg.svg'),
+    radial-gradient(circle at 82% 24%, rgba(218, 245, 248, 0.75), transparent 45%),
+    radial-gradient(circle at 64% 80%, rgba(252, 238, 245, 0.42), transparent 40%),
+    linear-gradient(145deg, #ffffff 18%, #e4f3fe 62%, #d2ebfc 100%);
+}

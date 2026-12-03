@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <radialGradient id="frostGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".92"/>
+      <stop offset="50%" stop-color="#d5ecfd" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#bde0fa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aquaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dbf7fa" stop-opacity=".75"/>
+      <stop offset="60%" stop-color="#c9eef7" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#c9eef7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blushGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fceef5" stop-opacity=".75"/>
+      <stop offset="65%" stop-color="#f3eafc" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#f3eafc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curtainRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".72"/>
+      <stop offset="45%" stop-color="#cde8fc" stop-opacity=".42"/>
+      <stop offset="100%" stop-color="#b4dcf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="curtainAqua" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".62"/>
+      <stop offset="55%" stop-color="#d7f3f7" stop-opacity=".36"/>
+      <stop offset="100%" stop-color="#c5e4fa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="petalGlass" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="52%" stop-color="#d5ecfd" stop-opacity=".78"/>
+      <stop offset="100%" stop-color="#9ccdf2" stop-opacity=".62"/>
+    </linearGradient>
+    <linearGradient id="tulipWhite" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".96"/>
+      <stop offset="65%" stop-color="#e7f4fe" stop-opacity=".86"/>
+      <stop offset="100%" stop-color="#b9ddf8" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="crystalFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".88"/>
+      <stop offset="55%" stop-color="#cbe7fc" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#96c8f0" stop-opacity=".35"/>
+    </linearGradient>
+    <g id="glassBlossom">
+      <path d="M0-64c15 0 25 18 25 37S12 0 0 0s-25-9-25-27 10-37 25-37Z" fill="url(#petalGlass)" stroke="#ffffff" stroke-opacity=".88" stroke-width="1.6"/>
+      <path d="M0-64c15 0 25 18 25 37S12 0 0 0s-25-9-25-27 10-37 25-37Z" fill="url(#petalGlass)" stroke="#ffffff" stroke-opacity=".88" stroke-width="1.6" transform="rotate(72)"/>
+      <path d="M0-64c15 0 25 18 25 37S12 0 0 0s-25-9-25-27 10-37 25-37Z" fill="url(#petalGlass)" stroke="#ffffff" stroke-opacity=".88" stroke-width="1.6" transform="rotate(144)"/>
+      <path d="M0-64c15 0 25 18 25 37S12 0 0 0s-25-9-25-27 10-37 25-37Z" fill="url(#petalGlass)" stroke="#ffffff" stroke-opacity=".88" stroke-width="1.6" transform="rotate(216)"/>
+      <path d="M0-64c15 0 25 18 25 37S12 0 0 0s-25-9-25-27 10-37 25-37Z" fill="url(#petalGlass)" stroke="#ffffff" stroke-opacity=".88" stroke-width="1.6" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="12" fill="#ffffff" fill-opacity=".95" stroke="#9acbf1" stroke-opacity=".75" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="5" fill="#f9dceb"/>
+    </g>
+    <g id="whiteTulip">
+      <path d="M0 54c0-20 0-34 0-48" stroke="#99cbe4" stroke-opacity=".65" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M-2 36c-14-6-22-18-18-30 9 7 15 17 18 30Z" fill="#d9f3f6" fill-opacity=".65"/>
+      <path d="M-20 8C-31-14-24-38 0-48 24-38 31-14 20 8 11 17-11 17-20 8Z" fill="url(#tulipWhite)" stroke="#ffffff" stroke-opacity=".92" stroke-width="1.5"/>
+      <path d="M0-46c-10 16-10 38 0 54 10-16 10-38 0-54Z" fill="#ffffff" fill-opacity=".8"/>
+    </g>
+    <g id="crystalCluster">
+      <polygon points="0,-42 12,-14 0,14 -12,-14" fill="url(#crystalFacet)" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.1"/>
+      <polygon points="-16,-24 -2,-6 -10,16 -22,-2" fill="url(#crystalFacet)" stroke="#ffffff" stroke-opacity=".8" stroke-width="1"/>
+      <polygon points="16,-26 24,-4 10,16 4,-6" fill="url(#crystalFacet)" stroke="#ffffff" stroke-opacity=".8" stroke-width="1"/>
+    </g>
+    <g id="snowflake">
+      <g stroke="#ffffff" stroke-opacity=".88" stroke-width="1.5" stroke-linecap="round">
+        <line x1="0" y1="-20" x2="0" y2="20"/>
+        <line x1="-17" y1="-10" x2="17" y2="10"/>
+        <line x1="-17" y1="10" x2="17" y2="-10"/>
+        <path d="M-4-14L0-10l4-4M-4 14L0 10l4 4M-14-3l3-4-4-2M14 3l-3 4 4 2" fill="none"/>
+      </g>
+      <circle cx="0" cy="0" r="3" fill="#ffffff" fill-opacity=".95"/>
+    </g>
+    <g id="glitter">
+      <path d="M0-13L2.8-2.8 13 0 2.8 2.8 0 13-2.8 2.8-13 0-2.8-2.8Z" fill="#ffffff" fill-opacity=".95"/>
+    </g>
+  </defs>
+
+  <!-- Sheer flowy curtain ribbons -->
+  <path d="M720-20C840 160 880 390 1060 760L1440 760L1440-20Z" fill="url(#curtainRibbon)"/>
+  <path d="M980-20C1060 220 960 460 1240 760L1440 760L1440-20Z" fill="url(#curtainAqua)"/>
+  <path d="M-20-20C120 120 180 340 60 760L-20 760Z" fill="url(#curtainRibbon)" opacity=".75"/>
+  <path d="M180-20C290 170 240 420 420 760L140 760C110 460 130 220 40-20Z" fill="url(#curtainAqua)" opacity=".55"/>
+
+  <!-- Soft ambient icy, aqua, and tiny blush winter glows -->
+  <circle cx="1220" cy="170" r="320" fill="url(#frostGlow)"/>
+  <circle cx="1310" cy="590" r="300" fill="url(#aquaGlow)"/>
+  <circle cx="880" cy="640" r="240" fill="url(#blushGlow)"/>
+  <circle cx="150" cy="120" r="240" fill="url(#frostGlow)"/>
+
+  <!-- Ice crystal accents -->
+  <use href="#crystalCluster" transform="translate(1375 215) rotate(-18) scale(1.25)" opacity=".72"/>
+  <use href="#crystalCluster" transform="translate(860 105) rotate(22) scale(.9)" opacity=".58"/>
+  <use href="#crystalCluster" transform="translate(70 615) rotate(14) scale(1.1)" opacity=".55"/>
+
+  <!-- Large translucent glassy light-blue flowers around hero & corners -->
+  <use href="#glassBlossom" transform="translate(1330 110) scale(1.75) rotate(14)" opacity=".85"/>
+  <use href="#glassBlossom" transform="translate(1155 75) scale(.95) rotate(-18)" opacity=".72"/>
+  <use href="#glassBlossom" transform="translate(1385 430) scale(1.45) rotate(26)" opacity=".78"/>
+  <use href="#glassBlossom" transform="translate(1225 645) scale(1.85) rotate(-12)" opacity=".84"/>
+  <use href="#glassBlossom" transform="translate(965 690) scale(1.15) rotate(22)" opacity=".68"/>
+  <use href="#glassBlossom" transform="translate(95 660) scale(1.35) rotate(-20)" opacity=".56"/>
+  <use href="#glassBlossom" transform="translate(80 95) scale(1.05) rotate(15)" opacity=".52"/>
+
+  <!-- White & icy-blue tulip clusters -->
+  <use href="#whiteTulip" transform="translate(1055 620) rotate(-18) scale(1.45)" opacity=".82"/>
+  <use href="#whiteTulip" transform="translate(1118 665) rotate(16) scale(1.15)" opacity=".76"/>
+  <use href="#whiteTulip" transform="translate(1395 290) rotate(-14) scale(1.25)" opacity=".78"/>
+  <use href="#whiteTulip" transform="translate(765 695) rotate(12) scale(1.05)" opacity=".64"/>
+  <use href="#whiteTulip" transform="translate(185 695) rotate(20) scale(1.1)" opacity=".52"/>
+
+  <!-- Snowflakes and glitter sparkles -->
+  <use href="#snowflake" transform="translate(940 135) scale(1.2)" opacity=".78"/>
+  <use href="#snowflake" transform="translate(1245 315) scale(.95)" opacity=".72"/>
+  <use href="#snowflake" transform="translate(825 510) scale(.85)" opacity=".62"/>
+  <use href="#snowflake" transform="translate(1365 605) scale(1.15)" opacity=".78"/>
+  <use href="#snowflake" transform="translate(210 560) scale(.8)" opacity=".52"/>
+
+  <use href="#glitter" transform="translate(1025 80) scale(1.05)"/>
+  <use href="#glitter" transform="translate(1185 225) scale(.8)"/>
+  <use href="#glitter" transform="translate(1320 265) scale(1.2)"/>
+  <use href="#glitter" transform="translate(1080 440) scale(.85)"/>
+  <use href="#glitter" transform="translate(1275 485) scale(.95)"/>
+  <use href="#glitter" transform="translate(895 620) scale(1.05)"/>
+  <use href="#glitter" transform="translate(650 660) scale(.8)"/>
+  <use href="#glitter" transform="translate(1405 510) scale(.85)"/>
+  <use href="#glitter" transform="translate(320 95) scale(.75)"/>
+  <use href="#glitter" transform="translate(540 120) scale(.6)"/>
+</svg>

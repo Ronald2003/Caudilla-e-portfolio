@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" fill="none">
+  <defs>
+    <linearGradient id="petalIceA" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".96"/>
+      <stop offset="50%" stop-color="#d4ecfd" stop-opacity=".84"/>
+      <stop offset="100%" stop-color="#96c9f2" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="tulipCream" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".98"/>
+      <stop offset="70%" stop-color="#e5f4fe" stop-opacity=".88"/>
+      <stop offset="100%" stop-color="#b2dbf8" stop-opacity=".74"/>
+    </linearGradient>
+    <radialGradient id="centerBlush" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#fae4f0"/>
+      <stop offset="100%" stop-color="#cbe6fa"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft aqua leaf & crystal behind -->
+  <path d="M126 146c-34-10-58-34-66-68 34 8 58 32 66 68Z" fill="#d3f2f6" fill-opacity=".72" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.2"/>
+  <polygon points="186,44 200,82 178,108 166,74" fill="#d7effd" fill-opacity=".68" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.2"/>
+
+  <!-- White tulip accents -->
+  <g transform="translate(188 158) rotate(24)">
+    <path d="M-20 8C-30-14-24-36 0-46 24-36 30-14 20 8 10 17-10 17-20 8Z" fill="url(#tulipCream)" stroke="#ffffff" stroke-width="1.6"/>
+    <path d="M0-44c-9 15-9 36 0 51 9-15 9-36 0-51Z" fill="#ffffff" fill-opacity=".85"/>
+  </g>
+  <g transform="translate(88 188) rotate(-28) scale(.86)">
+    <path d="M-20 8C-30-14-24-36 0-46 24-36 30-14 20 8 10 17-10 17-20 8Z" fill="url(#tulipCream)" stroke="#ffffff" stroke-width="1.6"/>
+    <path d="M0-44c-9 15-9 36 0 51 9-15 9-36 0-51Z" fill="#ffffff" fill-opacity=".85"/>
+  </g>
+
+  <!-- Main large glassy winter flower -->
+  <g transform="translate(120 118)">
+    <path d="M0-66c16 0 26 19 26 39S13 0 0 0s-26-9-26-27 10-39 26-39Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M0-66c16 0 26 19 26 39S13 0 0 0s-26-9-26-27 10-39 26-39Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="1.8" transform="rotate(72)"/>
+    <path d="M0-66c16 0 26 19 26 39S13 0 0 0s-26-9-26-27 10-39 26-39Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="1.8" transform="rotate(144)"/>
+    <path d="M0-66c16 0 26 19 26 39S13 0 0 0s-26-9-26-27 10-39 26-39Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="1.8" transform="rotate(216)"/>
+    <path d="M0-66c16 0 26 19 26 39S13 0 0 0s-26-9-26-27 10-39 26-39Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="1.8" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="14" fill="url(#centerBlush)" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="-3" cy="-3" r="3" fill="#ffffff"/>
+  </g>
+
+  <!-- Small secondary icy bloom & sparkle -->
+  <g transform="translate(56 78) scale(.42) rotate(-14)">
+    <path d="M0-60c14 0 24 17 24 35S12 0 0 0s-24-8-24-25 10-35 24-35Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="2"/>
+    <path d="M0-60c14 0 24 17 24 35S12 0 0 0s-24-8-24-25 10-35 24-35Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="2" transform="rotate(72)"/>
+    <path d="M0-60c14 0 24 17 24 35S12 0 0 0s-24-8-24-25 10-35 24-35Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="2" transform="rotate(144)"/>
+    <path d="M0-60c14 0 24 17 24 35S12 0 0 0s-24-8-24-25 10-35 24-35Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="2" transform="rotate(216)"/>
+    <path d="M0-60c14 0 24 17 24 35S12 0 0 0s-24-8-24-25 10-35 24-35Z" fill="url(#petalIceA)" stroke="#ffffff" stroke-width="2" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="11" fill="#ffffff"/>
+  </g>
+  <path d="M214 58l2.5 7.5L224 68l-7.5 2.5L214 78l-2.5-7.5L204 68l7.5-2.5Z" fill="#ffffff" fill-opacity=".95"/>
+  <path d="M44 134l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8Z" fill="#ffffff" fill-opacity=".9"/>
+</svg>

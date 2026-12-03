@@ -1,4 +1,4 @@
-import { profile, courseOverview, activities, reflection, pages, pageFromHash, activityFromHash } from './content.js';
+import { profile, courseOverview, activities, reflection, authorGallery, pages, pageFromHash, activityFromHash } from './content.js';
 
 const main = document.querySelector('main');
 const audio = document.querySelector('#home-audio');
@@ -148,10 +148,68 @@ function reflectionPage() {
     <div class="page-next wrap"><p class="handwritten">Get to know the person behind these pages.</p><a class="button button-outline" href="#about">About the author ${arrow()}</a></div>`;
 }
 
+function coverflowMarkup(items) {
+  if (!Array.isArray(items) || !items.length) return '';
+  const cards = items.map((item, i) => `
+    <button class="coverflow-card" type="button" data-coverflow-card="${i}" aria-label="${escapeHtml(item.caption)} — photo ${i + 1} of ${items.length}">
+      <span class="coverflow-photo"><img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}"></span>
+      <span class="coverflow-caption">${escapeHtml(item.caption)}</span>
+    </button>`).join('');
+  const dots = items.map((item, i) => `
+    <button class="carousel-dot" type="button" data-coverflow-dot="${i}" aria-label="Show ${escapeHtml(item.caption)}"></button>`).join('');
+  return `<section class="about-gallery wrap" aria-label="Photo moments">
+    <div class="section-heading"><p class="handwritten green">Moments along the journey</p><h2>Snapshots &amp; Memories</h2></div>
+    <div class="coverflow-stage" data-coverflow data-index="0" data-count="${items.length}" role="region" aria-roledescription="carousel" aria-label="Author photo gallery">
+      <button class="coverflow-arrow coverflow-arrow--prev" type="button" data-coverflow-prev aria-label="Previous photo">${icon('arrow-left')}</button>
+      <div class="coverflow-deck">${cards}</div>
+      <button class="coverflow-arrow coverflow-arrow--next" type="button" data-coverflow-next aria-label="Next photo">${icon('arrow-right')}</button>
+    </div>
+    <div class="coverflow-footer">
+      <div class="carousel-dots">${dots}</div>
+      <span class="carousel-counter" aria-live="polite">1 / ${items.length}</span>
+    </div>
+  </section>`;
+}
+
+function setCoverflowSlide(stage, targetIndex) {
+  if (!stage) return;
+  const count = Number(stage.dataset.count) || 0;
+  if (!count) return;
+  const next = ((targetIndex % count) + count) % count;
+  stage.dataset.index = String(next);
+  const half = Math.floor(count / 2);
+
+  stage.querySelectorAll('[data-coverflow-card]').forEach((card, i) => {
+    let d = i - next;
+    if (d > half) d -= count;
+    if (d < -half) d += count;
+    const absD = Math.abs(d);
+    const offset = absD <= 3 ? String(d) : 'hidden';
+    card.dataset.offset = offset;
+    const isVisible = offset !== 'hidden';
+    card.setAttribute('aria-hidden', String(!isVisible));
+    card.tabIndex = d === 0 ? 0 : -1;
+    if (d === 0) card.setAttribute('aria-current', 'true');
+    else card.removeAttribute('aria-current');
+  });
+
+  const gallery = stage.closest('.about-gallery');
+  if (!gallery) return;
+  gallery.querySelectorAll('[data-coverflow-dot]').forEach((dot, i) => {
+    const active = i === next;
+    dot.classList.toggle('is-active', active);
+    if (active) dot.setAttribute('aria-current', 'true');
+    else dot.removeAttribute('aria-current');
+  });
+  const counter = gallery.querySelector('.carousel-counter');
+  if (counter) counter.textContent = `${next + 1} / ${count}`;
+}
+
 function aboutPage() {
   const bioParagraphs = String(profile.bio || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
   return `${pageHeading('My story behind the pages', 'About the Author', 'A curious learner today. A thoughtful educator in the making.', 'winter-flower')}
     <section class="about-layout wrap"><div class="about-portrait">${portrait('about-polaroid')}</div><div class="about-copy"><span class="paper-label">MY STORY</span><h2>${escapeHtml(profile.name)}</h2>${profile.course ? `<p class="degree">${escapeHtml(profile.course)}</p>` : ''}${bioParagraphs.map(text => `<p>${escapeHtml(text)}</p>`).join('')}</div></section>
+    ${coverflowMarkup(authorGallery)}
     <div class="closing-note wrap">${icon('winter-flower')}<h2>The adventure is still unfolding.</h2><p>Thanks for being part of my learning journey.</p><a class="text-link" href="#home">Back to the beginning ${arrow()}</a></div>`;
 }
 
@@ -291,7 +349,7 @@ function setupScrollReveals() {
   if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
 
   const revealTargets = main.querySelectorAll(
-    '.journey-section, .discoveries, .notebook-page, .reflection-sheet, .about-layout, .closing-note, .collection-bar, .page-next, .activity-detail-media, .activity-detail-copy'
+    '.journey-section, .discoveries, .notebook-page, .reflection-sheet, .about-layout, .about-gallery, .closing-note, .collection-bar, .page-next, .activity-detail-media, .activity-detail-copy'
   );
   const staggerGroups = [
     main.querySelectorAll('.activity-grid .activity-card'),
@@ -374,6 +432,8 @@ function applyView(page, entry, view, { initial, animateEnter }) {
   if (page === 'home') updateMusicButton();
   const activeCarousel = main.querySelector('[data-carousel]');
   if (activeCarousel) setCarouselSlide(activeCarousel, 0);
+  const activeCoverflow = main.querySelector('[data-coverflow]');
+  if (activeCoverflow) setCoverflowSlide(activeCoverflow, 0);
   closeMenu();
 
   if (!initial) main.focus({ preventScroll: true });
@@ -494,35 +554,85 @@ main.addEventListener('click', async event => {
     return;
   }
 
+  const cfPrev = event.target.closest('[data-coverflow-prev]');
+  if (cfPrev) {
+    const stage = cfPrev.closest('[data-coverflow]');
+    setCoverflowSlide(stage, Number(stage.dataset.index || 0) - 1);
+    return;
+  }
+
+  const cfNext = event.target.closest('[data-coverflow-next]');
+  if (cfNext) {
+    const stage = cfNext.closest('[data-coverflow]');
+    setCoverflowSlide(stage, Number(stage.dataset.index || 0) + 1);
+    return;
+  }
+
+  const cfDot = event.target.closest('[data-coverflow-dot]');
+  if (cfDot) {
+    const stage = cfDot.closest('.about-gallery')?.querySelector('[data-coverflow]');
+    setCoverflowSlide(stage, Number(cfDot.dataset.coverflowDot));
+    return;
+  }
+
+  const cfCard = event.target.closest('[data-coverflow-card]');
+  if (cfCard) {
+    const stage = cfCard.closest('[data-coverflow]');
+    if (cfCard.dataset.offset === '0') {
+      openPhoto(cfCard.querySelector('img'));
+    } else {
+      setCoverflowSlide(stage, Number(cfCard.dataset.coverflowCard));
+    }
+    return;
+  }
+
   const photoButton = event.target.closest('[data-photo]');
   if (photoButton) openPhoto(photoButton.querySelector('img'));
 });
 
 main.addEventListener('keydown', event => {
   const carousel = event.target.closest('[data-carousel]');
-  if (!carousel) return;
-  if (event.key === 'ArrowLeft') {
-    event.preventDefault();
-    setCarouselSlide(carousel, Number(carousel.dataset.index || 0) - 1);
-  } else if (event.key === 'ArrowRight') {
-    event.preventDefault();
-    setCarouselSlide(carousel, Number(carousel.dataset.index || 0) + 1);
+  if (carousel) {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setCarouselSlide(carousel, Number(carousel.dataset.index || 0) - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setCarouselSlide(carousel, Number(carousel.dataset.index || 0) + 1);
+    }
+    return;
+  }
+  const coverflow = event.target.closest('[data-coverflow]');
+  if (coverflow) {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setCoverflowSlide(coverflow, Number(coverflow.dataset.index || 0) - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setCoverflowSlide(coverflow, Number(coverflow.dataset.index || 0) + 1);
+    }
   }
 });
 
 main.addEventListener('pointerdown', event => {
-  if (event.target.closest('[data-carousel]')) {
+  if (event.target.closest('[data-carousel], [data-coverflow]')) {
     pointerStartX = event.clientX;
   }
 });
 
 main.addEventListener('pointerup', event => {
   if (pointerStartX === null) return;
-  const carousel = event.target.closest('[data-carousel]');
   const dx = event.clientX - pointerStartX;
   pointerStartX = null;
-  if (carousel && Math.abs(dx) > 40) {
+  if (Math.abs(dx) <= 40) return;
+  const carousel = event.target.closest('[data-carousel]');
+  if (carousel) {
     setCarouselSlide(carousel, Number(carousel.dataset.index || 0) + (dx < 0 ? 1 : -1));
+    return;
+  }
+  const coverflow = event.target.closest('[data-coverflow]');
+  if (coverflow) {
+    setCoverflowSlide(coverflow, Number(coverflow.dataset.index || 0) + (dx < 0 ? 1 : -1));
   }
 });
 

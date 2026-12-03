@@ -189,6 +189,19 @@ export const reflection = {
   photo: '',
 };
 
+export const authorGallery = [
+  { src: './assets/images/about-candid.jpg', caption: 'Marriel Caudilla' },
+  { src: './assets/images/profile.jpg', caption: 'Future Educator' },
+  { src: './assets/images/activity-01-1.jpg', caption: 'Experiential Learning Survey' },
+  { src: './assets/images/activity-01-2.jpg', caption: 'With My Groupmates' },
+  { src: './assets/images/activity-07-1.jpg', caption: 'Oral Recitation' },
+  { src: './assets/images/activity-07-2.jpg', caption: 'Speaking in Class' },
+  { src: './assets/images/activity-10-1.jpg', caption: 'World Café Discussion' },
+  { src: './assets/images/activity-10-2.jpg', caption: 'Learning Together' },
+  { src: './assets/images/activity-12-1.jpg', caption: 'Deal or No Deal' },
+  { src: './assets/images/activity-12-2.jpg', caption: 'BTLED-3A Class' },
+];
+
 export const pages = {
   home: 'Home', course: 'Course Overview', activities: 'Activities', reflection: 'Reflection', about: 'About the Author',
 };
